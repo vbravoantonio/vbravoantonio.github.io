@@ -1,0 +1,55 @@
+/* Sistema de diseño — Valentina Bravo (ver DESIGN.md) */
+:root{
+  --negro:#000;
+  --blanco:#fff;
+  --gris:#e6e6e6;       /* placeholders de imagen */
+  --gris-texto:#6b6b6b; /* texto secundario */
+  --fuente:"Inter",Helvetica,Arial,sans-serif;
+  --margen:clamp(16px,4vw,48px);
+  --espacio:16px;
+  --ancho-texto:38rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanco);color:var(--negro);font-family:var(--fuente);font-size:16px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{display:block;width:100%;height:auto}
+
+/* Navegación */
+.nav{display:flex;justify-content:space-between;align-items:baseline;gap:var(--espacio);padding:24px var(--margen);font-size:15px}
+.nav__nombre{font-weight:500}
+.nav__links{display:flex;gap:24px}
+.nav__links a[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
+
+main{padding:0 var(--margen) 64px}
+
+/* Grilla de proyectos: 4 columnas compacta */
+.grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espacio)}
+.tarjeta__img{aspect-ratio:4/3;background:var(--gris);overflow:hidden}
+.tarjeta__img img{height:100%;object-fit:cover}
+.tarjeta__titulo{margin:8px 0 0;font-size:14px;font-weight:500}
+.tarjeta__meta{margin:0;font-size:13px;color:var(--gris-texto)}
+.tarjeta:hover{text-decoration:none}
+.tarjeta:hover .tarjeta__titulo{text-decoration:underline;text-underline-offset:3px}
+
+/* Página de proyecto: ficha + imágenes */
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--espacio) 48px;margin:32px 0 48px}
+.ficha h1{margin:0;font-size:28px;font-weight:500;line-height:1.2}
+.ficha dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px}
+.ficha dt{color:var(--gris-texto)}
+.ficha dd{margin:0}
+.ficha p{margin:0 0 1em;max-width:var(--ancho-texto)}
+.imagenes{display:grid;gap:var(--espacio)}
+.imagenes .ph{aspect-ratio:16/10;background:var(--gris)}
+.volver{display:inline-block;margin-top:48px;font-size:14px}
+
+/* Páginas de texto */
+.texto{max-width:var(--ancho-texto);margin-top:32px}
+.texto h1{font-size:28px;font-weight:500;margin:0 0 24px}
+
+.pie{padding:24px var(--margen);font-size:13px;color:var(--gris-texto);border-top:1px solid var(--negro)}
+
+/* Celular y tablet */
+@media (max-width:900px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}.ficha{grid-template-columns:1fr}}
+@media (max-width:480px){.nav{flex-direction:column;gap:8px}}

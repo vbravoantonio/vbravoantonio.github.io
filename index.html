@@ -4,18 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valentina Bravo — Diseño</title>
-<style>
-  html,body{height:100%;margin:0}
-  body{display:grid;place-items:center;font-family:Georgia,serif;background:#f4f1ec;color:#2b2a27}
-  main{text-align:center;padding:2rem}
-  h1{font-weight:400;font-size:clamp(1.8rem,5vw,3rem);margin:0 0 .5rem}
-  p{margin:0;opacity:.6;letter-spacing:.05em}
-</style>
+<meta name="description" content="Portafolio de Valentina Bravo, diseñadora (UACh).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+<header class="nav">
+  <a class="nav__nombre" href="index.html">Valentina Bravo</a>
+  <nav class="nav__links">
+    <a href="index.html" aria-current="page">Proyectos</a>
+    <a href="sobre-mi.html">Sobre mí</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
 <main>
-  <h1>Valentina Bravo</h1>
-  <p>Diseño · sitio en construcción</p>
+  <section class="grilla" aria-label="Proyectos">
+    <a class="tarjeta" href="proyectos/parque-londres.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Parque Londres</p><p class="tarjeta__meta">Paisaje e instalación · 2026</p></a>
+    <a class="tarjeta" href="proyectos/gastronomie-valdivia.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Gastronomie Valdivia</p><p class="tarjeta__meta">Packaging · 2026</p></a>
+    <a class="tarjeta" href="proyectos/proyecto-3.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 3</p><p class="tarjeta__meta">Categoría · año</p></a>
+    <a class="tarjeta" href="proyectos/proyecto-4.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 4</p><p class="tarjeta__meta">Categoría · año</p></a>
+    <a class="tarjeta" href="proyectos/proyecto-5.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 5</p><p class="tarjeta__meta">Categoría · año</p></a>
+    <a class="tarjeta" href="proyectos/proyecto-6.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 6</p><p class="tarjeta__meta">Categoría · año</p></a>
+    <a class="tarjeta" href="proyectos/proyecto-7.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 7</p><p class="tarjeta__meta">Categoría · año</p></a>
+    <a class="tarjeta" href="proyectos/proyecto-8.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 8</p><p class="tarjeta__meta">Categoría · año</p></a>
+  </section>
 </main>
+<footer class="pie">© 2026 Valentina Bravo</footer>
 </body>
 </html>
