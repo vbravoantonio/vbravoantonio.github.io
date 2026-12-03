@@ -3,34 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valentina Bravo — Diseño</title>
-<meta name="description" content="Portafolio de Valentina Bravo, diseñadora (UACh).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<title>Valentina Bravo — Portafolio 2026</title>
+<meta name="description" content="Portafolio de Valentina Bravo Antonio, diseñadora de la Universidad Austral de Chile.">
+<link rel="preload" href="fuentes/inter-tight-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-<header class="nav">
+<header class="nav nav--sobre">
   <a class="nav__nombre" href="index.html">Valentina Bravo</a>
   <nav class="nav__links">
-    <a href="index.html" aria-current="page">Proyectos</a>
+    <a href="index.html">Proyectos</a>
     <a href="sobre-mi.html">Sobre mí</a>
     <a href="contacto.html">Contacto</a>
   </nav>
 </header>
 <main>
-  <section class="grilla" aria-label="Proyectos">
-    <a class="tarjeta" href="proyectos/parque-londres.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Parque Londres</p><p class="tarjeta__meta">Paisaje e instalación · 2026</p></a>
-    <a class="tarjeta" href="proyectos/gastronomie-valdivia.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Gastronomie Valdivia</p><p class="tarjeta__meta">Packaging · 2026</p></a>
-    <a class="tarjeta" href="proyectos/proyecto-3.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 3</p><p class="tarjeta__meta">Categoría · año</p></a>
-    <a class="tarjeta" href="proyectos/proyecto-4.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 4</p><p class="tarjeta__meta">Categoría · año</p></a>
-    <a class="tarjeta" href="proyectos/proyecto-5.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 5</p><p class="tarjeta__meta">Categoría · año</p></a>
-    <a class="tarjeta" href="proyectos/proyecto-6.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 6</p><p class="tarjeta__meta">Categoría · año</p></a>
-    <a class="tarjeta" href="proyectos/proyecto-7.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 7</p><p class="tarjeta__meta">Categoría · año</p></a>
-    <a class="tarjeta" href="proyectos/proyecto-8.html"><div class="tarjeta__img"></div><p class="tarjeta__titulo">Proyecto 8</p><p class="tarjeta__meta">Categoría · año</p></a>
+  <section class="portada">
+    <div class="portada__bloque">
+      <h1 class="cursiva">Portafolio</h1>
+      <div class="portada__pie"><span class="etiqueta" style="font-size:clamp(14px,1.6vw,20px)">Valentina Bravo Antonio</span><span class="anio">2026</span></div>
+    </div>
+  </section>
+  <section class="categoria" aria-labelledby="cat01">
+    <div class="categoria__cabeza"><span class="numero" aria-hidden="true">01</span><h2 class="categoria__nombre cursiva" id="cat01"><span class="rosa">diseño</span> industrial</h2></div>
+    <div class="grilla">
+      <a class="tarjeta" href="proyectos/cubo-doble-material.html">
+        <div class="tarjeta__img"><img src="img/proyectos/cubo-doble-material/01.webp" alt="Cubo de madera cepillada con elásticos negros" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Cubo Doble Material</p>
+        <p class="tarjeta__meta">Madera y textil</p>
+      </a>
+      <a class="tarjeta" href="proyectos/esfera-doble-material.html">
+        <div class="tarjeta__img"><img src="img/proyectos/esfera-doble-material/01.webp" alt="Esfera de aluminio y plástico fundido" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Esfera Doble Material</p>
+        <p class="tarjeta__meta">Plástico fundido y aluminio</p>
+      </a>
+      <a class="tarjeta" href="proyectos/prototipo-silla.html">
+        <div class="tarjeta__img"><img src="img/proyectos/prototipo-silla/01.webp" alt="Render de silla de listones de madera" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Prototipo de Silla</p>
+        <p class="tarjeta__meta">Modelado 3D</p>
+      </a>
+    </div>
+  </section>
+  <section class="categoria" aria-labelledby="cat02">
+    <div class="categoria__cabeza"><span class="numero" aria-hidden="true">02</span><h2 class="categoria__nombre cursiva" id="cat02"><span class="rosa">diseño de</span> indumentaria</h2></div>
+    <div class="grilla">
+      <a class="tarjeta" href="proyectos/estuche-lentes.html">
+        <div class="tarjeta__img"><img src="img/proyectos/estuche-lentes/01.webp" alt="Estuche de lentes de ecocuero café abierto y cerrado" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Estuche de Lentes</p>
+        <p class="tarjeta__meta">Ecocuero y gamuza</p>
+      </a>
+      <a class="tarjeta" href="proyectos/silla-textil.html">
+        <div class="tarjeta__img"><img src="img/proyectos/silla-textil/01.webp" alt="Silla de membrana textil sobre estructura modular de madera" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Silla de Textil</p>
+        <p class="tarjeta__meta">Membrana textil</p>
+      </a>
+    </div>
+  </section>
+  <section class="categoria" aria-labelledby="cat03">
+    <div class="categoria__cabeza"><span class="numero" aria-hidden="true">03</span><h2 class="categoria__nombre cursiva" id="cat03"><span class="rosa">diseño de</span> packaging</h2></div>
+    <div class="grilla">
+      <a class="tarjeta" href="proyectos/packaging-entrelagos.html">
+        <div class="tarjeta__img"><img src="img/proyectos/packaging-entrelagos/01.webp" alt="Caja burdeo Gastronomie Valdivia con cinta" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Packaging Entrelagos</p>
+        <p class="tarjeta__meta">Línea Gastronomie</p>
+      </a>
+      <a class="tarjeta" href="proyectos/packaging-soprole.html">
+        <div class="tarjeta__img"><img src="img/proyectos/packaging-soprole/01.webp" alt="Packaging de cartón corrugado para Soprole Uno" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Packaging Soprole</p>
+        <p class="tarjeta__meta">Desafío CMPC · cartón corrugado</p>
+      </a>
+    </div>
+  </section>
+  <section class="categoria" aria-labelledby="cat04">
+    <div class="categoria__cabeza"><span class="numero" aria-hidden="true">04</span><h2 class="categoria__nombre cursiva" id="cat04"><span class="rosa">diseño de</span> comunicación visual</h2></div>
+    <div class="grilla">
+      <a class="tarjeta" href="proyectos/visualizacion-informacion.html">
+        <div class="tarjeta__img"><img src="img/proyectos/visualizacion-informacion/01.webp" alt="Visualización de datos con ilustraciones de flores" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Visualización de Información</p>
+        <p class="tarjeta__meta">Sistema visual de datos</p>
+      </a>
+      <a class="tarjeta" href="proyectos/marca-ciudad-humedal.html">
+        <div class="tarjeta__img"><img src="img/proyectos/marca-ciudad-humedal/01.webp" alt="Isologotipo Valdivia Ciudad Humedal con garza y cisne" loading="lazy"></div>
+        <p class="tarjeta__titulo cursiva">Marca Ciudad Humedal</p>
+        <p class="tarjeta__meta">Isologotipo para Valdivia</p>
+      </a>
+    </div>
   </section>
 </main>
-<footer class="pie">© 2026 Valentina Bravo</footer>
+<footer class="pie"><span class="etiqueta">Portafolio 2026</span><span>Valdivia, Chile</span></footer>
 </body>
 </html>

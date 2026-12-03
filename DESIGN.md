@@ -1,21 +1,26 @@
 # Sistema de diseño — valentinabravo.cl
 
-Galería neutra: que hablen los proyectos.
+Basado en el portafolio impreso de Valentina (PORTAFOLIO 2026).
 
 ## Color
-Solo blanco y negro por ahora.
-- Fondo: `#fff` · Texto: `#000`
-- Texto secundario: `#6b6b6b` · Placeholders de imagen: `#e6e6e6`
-- Links: sin color; subrayado al pasar el mouse.
+- Rosa acento `#ff2991`: palabra "diseño", estado activo de la navegación, contornos de números.
+- Rosa claro `#ff99ca`: líneas, barra del texto, títulos de galería.
+- Café `#362315`: títulos y texto. Gris café `#7a6e66`: texto secundario.
+- Degradado de portada y contacto: rosa pálido → blanco (`#f9dbe8 → #faf8fb`).
+- Fondo de páginas: blanco.
 
 ## Tipografía
-- Sans limpia: Inter (respaldo Helvetica/Arial).
-- Dos pesos: 400 y 500.
-- Base 16 px; títulos de página 28 px; tarjetas 14/13 px.
+- Títulos: Inter Tight cursiva 600 (lo más parecido libre a los títulos del PDF).
+- Texto: Instrument Sans 400/500.
+- Números de categoría: contorno rosa, sin relleno.
+- Fuentes guardadas en `fuentes/` (no dependen de Google).
 
 ## Layout
-- Inicio: grilla de 4 columnas compacta (2 en tablet/celular), imágenes 4:3, título + categoría · año debajo.
-- Proyecto: ficha arriba (título, año, ramo, rol + texto corto) y luego imágenes grandes una tras otra.
-- Páginas: Proyectos (inicio), Sobre mí, Contacto.
+- Inicio: portada con degradado "PORTAFOLIO 2026" + 4 categorías (01–04), cada una con grilla de 4 columnas (2 en celular) de objetos recortados sobre blanco.
+- Proyecto = lámina: etiqueta de categoría con línea, imagen principal, título en cursiva y texto con barra rosa (se alterna izquierda/derecha como en el PDF), luego galerías con título rosa, y abajo "Portafolio 2026" + número de página.
+- Sobre mí = página "HOLA!" del PDF. Contacto = última página del PDF.
 
-Todo vive en `css/estilos.css` como variables.
+## Cómo editar
+Los textos y la lista de proyectos están en `herramientas/generar.py`. Después de cambiarlos:
+`python3 herramientas/generar.py`
+Imágenes en `img/proyectos/<proyecto>/01.webp, 02.webp…` (01 = portada).

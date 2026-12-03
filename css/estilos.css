@@ -1,55 +1,128 @@
 /* Sistema de diseño — Valentina Bravo (ver DESIGN.md) */
+@font-face{font-family:"Inter Tight";src:url(../fuentes/inter-tight-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fuentes/inter-tight-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fuentes/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fuentes/instrument-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fuentes/instrument-sans-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
 :root{
-  --negro:#000;
+  --rosa:#ff2991;          /* acento: "diseño", etiquetas */
+  --rosa-claro:#ff99ca;    /* líneas y barras */
+  --cafe:#362315;          /* títulos y texto */
+  --gris:#7a6e66;          /* texto secundario */
   --blanco:#fff;
-  --gris:#e6e6e6;       /* placeholders de imagen */
-  --gris-texto:#6b6b6b; /* texto secundario */
-  --fuente:"Inter",Helvetica,Arial,sans-serif;
+  --degrade:linear-gradient(100deg,#f9dbe8 0%,#fae8f0 45%,#faf8fb 100%);
+  --titulo:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --texto:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --margen:clamp(16px,4vw,48px);
   --espacio:16px;
-  --ancho-texto:38rem;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--blanco);color:var(--negro);font-family:var(--fuente);font-size:16px;line-height:1.5}
+body{margin:0;background:var(--blanco);color:var(--cafe);font-family:var(--texto);font-size:16px;line-height:1.5}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
-img{display:block;width:100%;height:auto}
+img{display:block;max-width:100%;height:auto}
+
+.cursiva{font-family:var(--titulo);font-style:italic;font-weight:600;letter-spacing:-0.02em}
+.rosa{color:var(--rosa)}
+.etiqueta{font-family:var(--titulo);font-style:italic;font-weight:500;font-size:13px}
+.etiqueta--linea{display:flex;align-items:center;gap:12px}
+.etiqueta--linea::after{content:"";height:1px;width:80px;background:var(--rosa-claro)}
 
 /* Navegación */
-.nav{display:flex;justify-content:space-between;align-items:baseline;gap:var(--espacio);padding:24px var(--margen);font-size:15px}
-.nav__nombre{font-weight:500}
+.nav{display:flex;justify-content:space-between;align-items:baseline;gap:var(--espacio);padding:22px var(--margen);font-size:15px}
+.nav__nombre{font-family:var(--titulo);font-style:italic;font-weight:600}
 .nav__links{display:flex;gap:24px}
-.nav__links a[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
+.nav__links a[aria-current="page"]{color:var(--rosa)}
+.nav--sobre{position:absolute;inset:0 0 auto 0;z-index:2}
 
-main{padding:0 var(--margen) 64px}
+main{padding:0 var(--margen) 48px}
+
+/* Portada (inicio) */
+.portada{position:relative;background:var(--degrade);margin:0 calc(-1 * var(--margen));padding:0 var(--margen);min-height:min(78vh,720px);display:flex;align-items:center}
+.portada__bloque{margin-left:6vw}
+.portada h1{margin:0;font-size:clamp(64px,12vw,170px);line-height:.9;text-transform:uppercase}
+.portada__pie{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.portada__pie .anio{font-family:var(--titulo);font-style:italic;font-weight:600;font-size:clamp(24px,3.4vw,48px);line-height:1}
+
+/* Categorías */
+.categoria{margin-top:72px}
+.categoria__cabeza{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--rosa-claro);padding-bottom:16px;margin-bottom:24px}
+.numero{font-family:var(--titulo);font-style:italic;font-weight:600;font-size:clamp(56px,8vw,110px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--rosa)}
+.categoria__nombre{margin:0;font-size:clamp(28px,4vw,52px);line-height:1;text-align:right}
+.categoria__nombre .rosa{font-family:var(--texto);font-style:normal;font-weight:400;letter-spacing:-0.01em}
 
 /* Grilla de proyectos: 4 columnas compacta */
-.grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espacio)}
-.tarjeta__img{aspect-ratio:4/3;background:var(--gris);overflow:hidden}
-.tarjeta__img img{height:100%;object-fit:cover}
-.tarjeta__titulo{margin:8px 0 0;font-size:14px;font-weight:500}
-.tarjeta__meta{margin:0;font-size:13px;color:var(--gris-texto)}
+.grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--espacio)}
+.tarjeta__img{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:8%}
+.tarjeta__img img{max-height:100%;width:auto;object-fit:contain;transition:transform .3s ease}
 .tarjeta:hover{text-decoration:none}
-.tarjeta:hover .tarjeta__titulo{text-decoration:underline;text-underline-offset:3px}
+.tarjeta:hover img{transform:scale(1.04)}
+.tarjeta__titulo{margin:8px 0 0;font-size:17px}
+.tarjeta:hover .tarjeta__titulo{color:var(--rosa)}
+.tarjeta__meta{margin:0;font-size:13px;color:var(--gris)}
 
-/* Página de proyecto: ficha + imágenes */
-.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--espacio) 48px;margin:32px 0 48px}
-.ficha h1{margin:0;font-size:28px;font-weight:500;line-height:1.2}
-.ficha dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px}
-.ficha dt{color:var(--gris-texto)}
-.ficha dd{margin:0}
-.ficha p{margin:0 0 1em;max-width:var(--ancho-texto)}
-.imagenes{display:grid;gap:var(--espacio)}
-.imagenes .ph{aspect-ratio:16/10;background:var(--gris)}
-.volver{display:inline-block;margin-top:48px;font-size:14px}
+/* Página de proyecto: lámina */
+.lamina{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 56px;align-items:start;margin-top:8px}
+.lamina__img img{width:100%;max-height:78vh;object-fit:contain}
+.lamina__texto{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.lamina__texto h1{margin:0 0 24px;font-size:clamp(34px,4.2vw,58px);line-height:1}
+.barra{border-right:2px solid var(--rosa-claro);padding-right:20px;max-width:30rem;font-size:15px;line-height:1.5}
+.barra p{margin:0 0 1em}
+.barra .chico{font-size:13px;color:var(--gris);margin:0}
+.lamina--espejo{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.lamina--espejo .lamina__img{order:2}
+.lamina--espejo .lamina__texto{text-align:left;align-items:flex-start}
+.lamina--espejo .barra{border-right:0;border-left:2px solid var(--rosa-claro);padding-right:0;padding-left:20px}
 
-/* Páginas de texto */
-.texto{max-width:var(--ancho-texto);margin-top:32px}
-.texto h1{font-size:28px;font-weight:500;margin:0 0 24px}
+.galeria{margin-top:64px}
+.galeria h2{margin:0 0 16px;font-family:var(--titulo);font-style:italic;font-weight:500;font-size:15px;color:var(--rosa-claro)}
+.galeria__grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espacio)}
+.galeria__grilla figure{margin:0;aspect-ratio:1/1;border:1px solid #e9e2dd;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.galeria__grilla figure img{width:100%;height:100%;object-fit:contain}
+.galeria__grilla .ancha{grid-column:span 2;aspect-ratio:2/1}
+.galeria__grilla .completa{grid-column:1 / -1;aspect-ratio:auto;border:0}
+.galeria__grilla .completa img{height:auto}
 
-.pie{padding:24px var(--margen);font-size:13px;color:var(--gris-texto);border-top:1px solid var(--negro)}
+.paginacion{display:flex;justify-content:space-between;gap:24px;margin-top:64px;padding-top:16px;border-top:1px solid var(--rosa-claro);font-size:15px}
+.paginacion a{font-family:var(--titulo);font-style:italic;font-weight:600}
+.paginacion a:hover{color:var(--rosa);text-decoration:none}
 
-/* Celular y tablet */
-@media (max-width:900px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}.ficha{grid-template-columns:1fr}}
-@media (max-width:480px){.nav{flex-direction:column;gap:8px}}
+/* Sobre mí */
+.sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:24px}
+.sobre h1{grid-column:1 / -1;margin:0;font-size:clamp(56px,9vw,120px);line-height:.9;text-transform:uppercase}
+.sobre h2{font-family:var(--texto);font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+.sobre p,.sobre li{font-size:15px}
+.sobre ul{list-style:none;padding:0;margin:0 0 32px}
+.sobre li{margin:2px 0}
+.sobre .foto{width:100%;margin-bottom:20px}
+.linea-tiempo li{border-left:1px solid var(--rosa-claro);padding:0 0 12px 16px;position:relative}
+.linea-tiempo li::before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--blanco);border:1px solid var(--cafe)}
+.linea-tiempo b{display:block;font-weight:500}
+
+/* Contacto */
+.contacto{background:var(--degrade);margin:0 calc(-1 * var(--margen)) -48px;padding:12vh var(--margen) 16vh;min-height:calc(100vh - 130px)}
+.contacto__bloque{margin-left:6vw;max-width:40rem}
+.contacto h1{margin:0 0 40px;font-family:var(--texto);font-weight:400;font-size:clamp(20px,2vw,26px);text-transform:uppercase}
+.contacto ul{list-style:none;padding:0;margin:0 0 48px;font-size:18px}
+.contacto li{display:flex;align-items:center;gap:14px;margin:12px 0}
+.contacto svg{width:22px;height:22px;flex:none}
+.contacto .cierre{font-size:clamp(24px,3vw,40px);margin:0;text-transform:uppercase}
+
+.pie{display:flex;justify-content:space-between;padding:20px var(--margen);font-size:13px}
+
+/* Tablet y celular */
+@media (max-width:900px){
+  .grilla,.galeria__grilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lamina,.lamina--espejo{grid-template-columns:1fr}
+  .lamina--espejo .lamina__img{order:0}
+  .lamina__img img{max-height:55vh;margin:0 auto;width:auto}
+  .lamina__texto,.lamina--espejo .lamina__texto{text-align:left;align-items:flex-start}
+  .barra,.lamina--espejo .barra{border-right:0;border-left:2px solid var(--rosa-claro);padding-right:0;padding-left:16px}
+  .sobre{grid-template-columns:1fr}
+  .portada__bloque,.contacto__bloque{margin-left:0}
+  .categoria__cabeza{flex-direction:column;align-items:flex-start}
+  .categoria__nombre{text-align:left}
+}
+@media (max-width:480px){.nav{flex-direction:column;gap:8px}.galeria__grilla .ancha{grid-column:1 / -1}}
